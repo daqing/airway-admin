@@ -24,6 +24,10 @@ Improve development efficiency for admin panel applications.
 
 MIT
 
+## Important
+
+The project name is `AirwayAdmin`, not `Airway Admin`.
+
 ## Design Documents
 
 - [Requirements Analysis](./docs/design/REQUIREMENTS.zh-CN.md)

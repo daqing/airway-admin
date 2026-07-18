@@ -24,6 +24,10 @@
 
 MIT
 
+## 重要提示
+
+项目名称是: `AirwayAdmin` (而不是 `Airway Admin`)
+
 ## 设计文档
 
 - [需求分析](./design/REQUIREMENTS.zh-CN.md)
