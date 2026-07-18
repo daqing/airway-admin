@@ -18,7 +18,7 @@ const cards = [
       <div>
         <span class="eyebrow eyebrow--dark">系统概览</span>
         <h1>你好，{{ auth.admin?.login }}</h1>
-        <p>这里是 Airway Admin 当前的运行状态。</p>
+        <p>这里是 AirwayAdmin 当前的运行状态。</p>
       </div>
       <span class="secure-badge"><ShieldCheck :size="16" />安全会话已启用</span>
     </div>

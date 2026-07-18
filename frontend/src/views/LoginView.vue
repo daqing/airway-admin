@@ -48,7 +48,7 @@ async function submit() {
       <div class="story-inner">
         <div class="story-brand">
           <div class="brand-mark brand-mark--light">A</div>
-          <span>Airway Admin</span>
+          <span>AirwayAdmin</span>
         </div>
         <div class="story-copy">
           <span class="eyebrow"><ShieldCheck :size="16" /> 开源管理后台</span>
