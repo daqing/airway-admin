@@ -1,0 +1,2 @@
+backend: cd backend && AIRWAY_ENV=local air
+frontend: cd frontend && bun run dev
