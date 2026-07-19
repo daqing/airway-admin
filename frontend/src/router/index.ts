@@ -17,6 +17,8 @@ const router = createRouter({
       component: AdminLayout,
       children: [
         { path: '', name: 'dashboard', component: () => import('@/views/DashboardView.vue') },
+        { path: 'admins', name: 'admins', component: () => import('@/views/AdminsView.vue') },
+        { path: 'roles', name: 'roles', component: () => import('@/views/RolesView.vue') },
       ],
     },
     { path: '/:pathMatch(.*)*', redirect: '/' },

@@ -12,8 +12,8 @@ const mobileOpen = ref(false)
 
 const navigation = [
   { label: '概览', to: '/', icon: LayoutDashboard },
-  { label: '管理员', to: '/admins', icon: Users, disabled: true },
-  { label: '角色与权限', to: '/roles', icon: ShieldCheck, disabled: true },
+  { label: '管理员', to: '/admins', icon: Users },
+  { label: '角色与权限', to: '/roles', icon: ShieldCheck },
   { label: '系统设置', to: '/settings', icon: Settings, disabled: true },
 ]
 
