@@ -166,6 +166,13 @@
 .management-card { padding: 22px; }
 .management-card h2 { margin: 0 0 18px; font-size: 16px; }
 .management-card h2 code { margin-left: 8px; color: var(--muted-foreground); font-size: 12px; font-weight: 500; }
+.role-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.role-edit-form { display: grid; grid-template-columns: 1fr 1fr auto auto; gap: 10px; margin-bottom: 18px; }
+.permission-list { display: grid; gap: 8px; }
+.permission-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 11px 12px; border: 1px solid var(--border); border-radius: 9px; }
+.permission-row span, .permission-row small { display: block; }
+.permission-row small { margin-top: 3px; color: var(--muted-foreground); font-size: 11px; }
+.permission-edit-form { display: grid; grid-template-columns: 1fr 1fr auto auto; gap: 10px; width: 100%; }
 .empty-state { color: var(--muted-foreground); text-align: center; }
 .management-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .inline-form { display: grid; grid-template-columns: 1fr 1.4fr 1.4fr auto; gap: 10px; }
@@ -182,7 +189,7 @@
 .permission-grid label { padding: 12px; border: 1px solid var(--border); border-radius: 9px; }
 .permission-grid label span, .permission-grid label small { display: block; }
 .permission-grid label small { margin-top: 3px; color: var(--muted-foreground); font-size: 11px; }
-@media (max-width: 900px) { .management-grid, .inline-form, .permission-grid { grid-template-columns: 1fr; } }
+@media (max-width: 900px) { .management-grid, .inline-form, .permission-grid, .role-edit-form, .permission-edit-form { grid-template-columns: 1fr; } }
 
 .login-page {
   min-height: 100vh;
