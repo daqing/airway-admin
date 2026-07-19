@@ -19,6 +19,7 @@ const router = createRouter({
         { path: '', name: 'dashboard', component: () => import('@/views/DashboardView.vue') },
         { path: 'admins', name: 'admins', component: () => import('@/views/AdminsView.vue') },
         { path: 'roles', name: 'roles', component: () => import('@/views/RolesView.vue') },
+        { path: 'resource-definitions', name: 'resource-definitions', component: () => import('@/views/ResourceDefinitionsView.vue') },
       ],
     },
     { path: '/:pathMatch(.*)*', redirect: '/' },

@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { LayoutDashboard, LogOut, Menu, Settings, ShieldCheck, Users, X } from '@lucide/vue'
+import { Boxes, LayoutDashboard, LogOut, Menu, Settings, ShieldCheck, Users, X } from '@lucide/vue'
 
 import Button from '@/components/ui/Button.vue'
 import { useAuthStore } from '@/stores/auth'
@@ -10,12 +10,14 @@ const router = useRouter()
 const auth = useAuthStore()
 const mobileOpen = ref(false)
 
-const navigation = [
+const navigationItems = [
   { label: '概览', to: '/', icon: LayoutDashboard },
   { label: '管理员', to: '/admins', icon: Users },
   { label: '角色与权限', to: '/roles', icon: ShieldCheck },
+  { label: '资源定义', to: '/resource-definitions', icon: Boxes, superOnly: true },
   { label: '系统设置', to: '/settings', icon: Settings, disabled: true },
 ]
+const navigation = computed(() => navigationItems.filter((item) => !item.superOnly || auth.admin?.super_admin))
 
 async function signOut() {
   await auth.logout()
