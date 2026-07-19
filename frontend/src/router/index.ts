@@ -20,6 +20,8 @@ const router = createRouter({
         { path: 'admins', name: 'admins', component: () => import('@/views/AdminsView.vue') },
         { path: 'roles', name: 'roles', component: () => import('@/views/RolesView.vue') },
         { path: 'resource-definitions', name: 'resource-definitions', component: () => import('@/views/ResourceDefinitionsView.vue') },
+        { path: 'resources/:resource', name: 'dynamic-resource', component: () => import('@/views/DynamicResourceView.vue') },
+        { path: 'resources/:resource/docs', name: 'dynamic-resource-docs', component: () => import('@/views/DynamicResourceDocsView.vue') },
       ],
     },
     { path: '/:pathMatch(.*)*', redirect: '/' },

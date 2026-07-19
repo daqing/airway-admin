@@ -1,0 +1,23 @@
+<script setup lang="ts">
+import { computed, onMounted, reactive, ref, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import { ApiError, api } from '@/lib/api'
+import Button from '@/components/ui/Button.vue'
+import Card from '@/components/ui/Card.vue'
+import Input from '@/components/ui/Input.vue'
+
+interface Field {code:string;name:string;type:string;required:boolean;list:boolean;input?:string}
+interface Definition {code:string;name:string;schema:{fields:Field[]}}
+const route=useRoute(), definition=ref<Definition|null>(null), records=ref<Record<string,unknown>[]>([]), error=ref(''), editingID=ref<number|null>(null)
+const router=useRouter()
+const values=reactive<Record<string, any>>({})
+const resource=computed(()=>String(route.params.resource))
+const listFields=computed(()=>definition.value?.schema.fields.filter((field)=>field.list)??[])
+function reset(){editingID.value=null;for(const key of Object.keys(values))delete values[key];for(const field of definition.value?.schema.fields??[]){values[field.code]=field.type==='boolean'?false:''}}
+async function load(){error.value='';try{definition.value=await api.get(`/resources/${resource.value}/schema`);records.value=(await api.get(`/resources/${resource.value}/records`))??[];reset()}catch(e){error.value=e instanceof ApiError?e.message:'加载失败'}}
+async function save(){error.value='';try{const body:Record<string,unknown>={};for(const field of definition.value?.schema.fields??[]){let value=values[field.code];if((field.type==='integer'||field.type==='bigint')&&value!=='')value=Number(value);if(field.type==='json'&&typeof value==='string'&&value) value=JSON.parse(value);body[field.code]=value===''&&!field.required?null:value}if(editingID.value){body.lock_version=values.lock_version;await api.patch(`/resources/${resource.value}/records/${editingID.value}`,body)}else await api.post(`/resources/${resource.value}/records`,body);await load()}catch(e){error.value=e instanceof ApiError?e.message:'保存失败'}}
+async function edit(record:Record<string,unknown>){error.value='';try{const detail=await api.get<Record<string,unknown>>(`/resources/${resource.value}/records/${record.id}`);editingID.value=Number(detail.id);for(const field of definition.value?.schema.fields??[]){const value=detail[field.code];values[field.code]=field.type==='json'?JSON.stringify(value??{}):value??''}values.lock_version=detail.lock_version;window.scrollTo({top:0,behavior:'smooth'})}catch(e){error.value=e instanceof ApiError?e.message:'详情加载失败'}}
+async function remove(record:Record<string,unknown>){if(!window.confirm('确定删除这条记录吗？'))return;try{await api.delete(`/resources/${resource.value}/records/${record.id}`);await load()}catch(e){error.value=e instanceof ApiError?e.message:'删除失败'}}
+watch(resource,load);onMounted(load)
+</script>
+<template><div class="management-page"><div class="page-heading"><div><span class="eyebrow eyebrow--dark">动态数据</span><h1>{{ definition?.name||resource }}</h1><p>通过资源定义自动生成的列表与表单。</p></div><Button variant="outline" @click="router.push(`/resources/${resource}/docs`)">API 文档</Button></div><p v-if="error" class="ui-alert">{{ error }}</p><Card v-if="definition" class="management-card"><div class="role-heading"><h2>{{ editingID?'编辑记录':'新增记录' }}</h2><Button v-if="editingID" size="sm" variant="ghost" @click="reset">取消编辑</Button></div><form class="generated-form" @submit.prevent="save"><label v-for="field in definition.schema.fields" :key="field.code"><span>{{ field.name }}<small v-if="field.required"> *</small></span><input v-if="field.type==='boolean'" v-model="values[field.code]" type="checkbox"/><textarea v-else-if="field.type==='text'||field.type==='json'" v-model="values[field.code]" :required="field.required"/><Input v-else v-model="values[field.code]" :type="field.type==='integer'||field.type==='bigint'?'number':field.type==='datetime'?'datetime-local':'text'" :required="field.required"/></label><Button type="submit">{{ editingID?'保存修改':'新增记录' }}</Button></form></Card><Card class="management-card"><h2>记录列表</h2><p v-if="!records.length" class="empty-state">暂无记录。</p><div v-else class="data-table-wrap"><table class="data-table"><thead><tr><th v-for="field in listFields" :key="field.code">{{ field.name }}</th><th>版本</th><th>操作</th></tr></thead><tbody><tr v-for="record in records" :key="String(record.id)"><td v-for="field in listFields" :key="field.code">{{ typeof record[field.code]==='object'?JSON.stringify(record[field.code]):record[field.code] }}</td><td>{{ record.lock_version }}</td><td><div class="resource-actions"><Button size="sm" variant="outline" @click="edit(record)">详情/编辑</Button><Button size="sm" variant="ghost" @click="remove(record)">删除</Button></div></td></tr></tbody></table></div></Card></div></template>
