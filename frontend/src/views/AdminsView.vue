@@ -39,6 +39,18 @@ async function setRole(admin: Admin, roleID: number, checked: boolean) {
   try { admin.roles = (await api.put<Role[] | null>(`/admins/${admin.id}/roles`, { role_ids: ids })) ?? [] }
   catch (e) { error.value = e instanceof ApiError ? e.message : '分配失败' }
 }
+async function toggleStatus(admin: Admin) {
+  error.value = ''
+  try {
+    const updated = await api.patch<Admin>(`/admins/${admin.id}`, {
+      email: admin.email,
+      status: admin.status === 'active' ? 'disabled' : 'active',
+    })
+    Object.assign(admin, updated)
+  } catch (e) {
+    error.value = e instanceof ApiError ? e.message : '状态更新失败'
+  }
+}
 onMounted(load)
 </script>
 
@@ -57,8 +69,8 @@ onMounted(load)
     </Card>
     <Card class="management-card">
       <h2>账号列表</h2>
-      <div class="data-table-wrap"><table class="data-table"><thead><tr><th>账号</th><th>状态</th><th>角色</th></tr></thead><tbody>
-        <tr v-for="admin in admins" :key="admin.id"><td><strong>{{ admin.login }}</strong><small>{{ admin.email }}</small></td><td>{{ admin.status }}<span v-if="admin.super_admin" class="tag">超级管理员</span></td><td><div class="check-list"><label v-for="role in roles" :key="role.id"><input type="checkbox" :checked="admin.roles.some((r) => r.id === role.id)" :disabled="admin.super_admin" @change="setRole(admin, role.id, ($event.target as HTMLInputElement).checked)" />{{ role.name }}</label><span v-if="!roles.length">暂无角色</span></div></td></tr>
+      <div class="data-table-wrap"><table class="data-table"><thead><tr><th>账号</th><th>状态</th><th>角色</th><th>操作</th></tr></thead><tbody>
+        <tr v-for="admin in admins" :key="admin.id"><td><strong>{{ admin.login }}</strong><small>{{ admin.email }}</small></td><td>{{ admin.status }}<span v-if="admin.super_admin" class="tag">超级管理员</span></td><td><div class="check-list"><label v-for="role in roles" :key="role.id"><input type="checkbox" :checked="admin.roles.some((r) => r.id === role.id)" :disabled="admin.super_admin" @change="setRole(admin, role.id, ($event.target as HTMLInputElement).checked)" />{{ role.name }}</label><span v-if="!roles.length">暂无角色</span></div></td><td><Button size="sm" variant="outline" :disabled="admin.super_admin" @click="toggleStatus(admin)">{{ admin.status === 'active' ? '禁用' : '启用' }}</Button></td></tr>
       </tbody></table></div>
     </Card>
   </div>
