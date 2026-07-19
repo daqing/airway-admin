@@ -208,6 +208,8 @@
 .response-table { width: 100%; border-collapse: collapse; font-size: 12px; }.response-table td { padding: 8px; border-top: 1px solid var(--border); }
 .plugin-status { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .plugin-status div { display: grid; gap: 6px; }.plugin-status span { color: var(--muted-foreground); font-size: 12px; }.plugin-status strong { font-size: 15px; }
+.plugin-list { display: grid; gap: 10px; }.plugin-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 14px; border: 1px solid var(--border); border-radius: 10px; }.plugin-row code { display: block; margin-top: 4px; color: var(--muted-foreground); font-size: 11px; }.plugin-row p { margin: 8px 0 0; color: var(--destructive); font-size: 12px; }.plugin-state { display: flex; align-items: center; gap: 10px; }.plugin-state--enabled { color: #166534; background: #dcfce7; }.plugin-state--incompatible,.plugin-state--dependency_error,.plugin-state--migration_failed,.plugin-state--registration_failed { color: #991b1b; background: #fee2e2; }
+.plugin-state--registered { color: #92400e; background: #fef3c7; }
 .empty-state { color: var(--muted-foreground); text-align: center; }
 .management-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .inline-form { display: grid; grid-template-columns: 1fr 1.4fr 1.4fr auto; gap: 10px; }

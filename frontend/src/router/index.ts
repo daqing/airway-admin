@@ -23,6 +23,7 @@ const router = createRouter({
         { path: 'resources/:resource', name: 'dynamic-resource', component: () => import('@/views/DynamicResourceView.vue') },
         { path: 'resources/:resource/docs', name: 'dynamic-resource-docs', component: () => import('@/views/DynamicResourceDocsView.vue') },
         { path: 'plugins/system-info', name: 'plugin-system-info', component: () => import('@/views/SystemInfoPluginView.vue') },
+        { path: 'plugins', name: 'plugins', component: () => import('@/views/PluginsView.vue') },
       ],
     },
     { path: '/:pathMatch(.*)*', redirect: '/' },

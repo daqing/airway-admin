@@ -32,5 +32,6 @@ MIT
 
 - [需求分析](./design/REQUIREMENTS.zh-CN.md)
 - [系统架构](./design/ARCH.zh-CN.md)
+- [插件开发、升级和卸载指南](./plugin-development.zh-CN.md)
 
 > 当前仓库处于项目骨架阶段。上述文档描述的是目标方案与分阶段实施范围；已实现能力以代码和测试为准。

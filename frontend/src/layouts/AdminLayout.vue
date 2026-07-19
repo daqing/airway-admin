@@ -16,6 +16,7 @@ const navigationItems = [
   { label: '管理员', to: '/admins', icon: Users },
   { label: '角色与权限', to: '/roles', icon: ShieldCheck },
   { label: '资源定义', to: '/resource-definitions', icon: Boxes, superOnly: true },
+  { label: '插件管理', to: '/plugins', icon: Puzzle, superOnly: true },
   { label: '系统设置', to: '/settings', icon: Settings, disabled: true },
 ]
 const pluginMenus = ref<Array<{ code: string; label: string; path: string }>>([])
