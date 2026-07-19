@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { Boxes, LayoutDashboard, LogOut, Menu, Settings, ShieldCheck, Users, X } from '@lucide/vue'
+import { Boxes, LayoutDashboard, LogOut, Menu, Puzzle, Settings, ShieldCheck, Users, X } from '@lucide/vue'
 
 import Button from '@/components/ui/Button.vue'
 import { useAuthStore } from '@/stores/auth'
+import { api } from '@/lib/api'
 
 const router = useRouter()
 const auth = useAuthStore()
@@ -17,7 +18,12 @@ const navigationItems = [
   { label: '资源定义', to: '/resource-definitions', icon: Boxes, superOnly: true },
   { label: '系统设置', to: '/settings', icon: Settings, disabled: true },
 ]
-const navigation = computed(() => navigationItems.filter((item) => !item.superOnly || auth.admin?.super_admin))
+const pluginMenus = ref<Array<{ code: string; label: string; path: string }>>([])
+const navigation = computed(() => [
+  ...navigationItems.filter((item) => !item.superOnly || auth.admin?.super_admin),
+  ...pluginMenus.value.map((item) => ({ label: item.label, to: item.path, icon: Puzzle, disabled: false, superOnly: false })),
+])
+onMounted(async () => { try { pluginMenus.value = (await api.get<Array<{ code: string; label: string; path: string }> | null>('/plugin-menus')) ?? [] } catch { pluginMenus.value = [] } })
 
 async function signOut() {
   await auth.logout()

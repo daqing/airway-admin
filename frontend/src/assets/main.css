@@ -206,6 +206,8 @@
 .endpoint-body pre { overflow-x: auto; margin: 0; padding: 14px; border-radius: 8px; background: #111827; color: #dbeafe; font-size: 12px; line-height: 1.55; }
 .permission-note { display: flex; align-items: center; gap: 12px; margin-top: 14px; font-size: 12px; }.permission-note code { padding: 4px 8px; border-radius: 5px; background: var(--secondary); }
 .response-table { width: 100%; border-collapse: collapse; font-size: 12px; }.response-table td { padding: 8px; border-top: 1px solid var(--border); }
+.plugin-status { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.plugin-status div { display: grid; gap: 6px; }.plugin-status span { color: var(--muted-foreground); font-size: 12px; }.plugin-status strong { font-size: 15px; }
 .empty-state { color: var(--muted-foreground); text-align: center; }
 .management-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .inline-form { display: grid; grid-template-columns: 1fr 1.4fr 1.4fr auto; gap: 10px; }
